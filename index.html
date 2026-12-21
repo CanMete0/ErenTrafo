@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eren Trafo | Transformer Nameplate</title>
+<style>
+body{margin:0;background:#eef1f5;color:#17202c;font:15px/1.4 system-ui,Arial,sans-serif}
+main{max-width:560px;margin:auto;padding:12px}
+header{background:#0b2e59;color:#fff;border-radius:14px;padding:18px;border-bottom:4px solid #e8a317}
+h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85}
+section{background:#fff;border-radius:12px;margin-top:12px;padding:6px 16px 10px;box-shadow:0 1px 3px #0002}
+h2{font-size:13px;color:#0b2e59;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px}
+div.r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #e6e9ee}
+.r span{color:#5d6878}.r b{text-align:right;overflow-wrap:anywhere}
+</style></head><body><main id="m"></main>
+<script>
+var d=[],v=[];try{d=decodeURIComponent(location.hash.slice(1)).split('~').map(function(x){return x.replace(/_/g,' ')})}catch(e){}
+if(d.length>=37){v=['EREN TRANSFORMATÖR SAN. VE TİC. A.Ş.','Ahi Evran OSB Mah. Kırımhanlığı Cad. No:16, Sincan / Ankara, Türkiye 06935','+90 312 267 01 06','','www.erentrafo.com.tr','EN ISO 9001, 14001, 45001, 10002'].concat(d.slice(0,19));
+for(var i=0;i<6;i++)v.push('Tap '+(i+1)+': '+d[19+i],d[25+i]);
+['30 s HV - Tank','30 s HV - LV','30 s LV - Tank','60 s HV - Tank','60 s HV - LV','60 s LV - Tank'].forEach(function(n,i){v.push(n,d[31+i])})}
+var m=document.getElementById('m');
+function el(p,t,x){var e=document.createElement(t);if(x)e.textContent=x;p.appendChild(e);return e}
+function sec(title,rows){rows=rows.filter(function(r){return r[1]&&r[1]!=='-'});if(!rows.length)return;
+var s=el(m,'section');el(s,'h2',title);rows.forEach(function(r){var d=el(s,'div');d.className='r';el(d,'span',r[0]);el(d,'b',r[1])})}
+function u(i,s){return v[i]?v[i]+s:''}
+function pairs(a){var o=[];for(var i=a;i<a+12;i+=2)o.push([v[i],v[i+1]]);return o}
+function taps(){var o=[];for(var i=25;i<37;i+=2){var s=(v[i]||'').split(':'),hv=(s[1]||'').trim();o.push([s[0],hv&&hv!=='-'?hv+(v[i+1]?' / '+v[i+1]+' V':''):''])}return o}
+function show(){m.textContent="";
+var h=el(m,'header');
+if(v.length<49){el(h,'h1','Eren Trafo');el(h,'p','Scan the QR code on the transformer to view its data.')}
+else{
+el(h,'h1',v[0]);el(h,'p','Serial No '+v[6]+'  •  '+v[7]+' kVA');
+sec('Electrical ratings',[['Serial No',v[6]],['Rated power',u(7,' kVA')],['Production date',v[8]],['Frequency',u(9,' Hz')],['Phase',v[10]],['Vector group',v[11]],['No-load loss',u(12,' W')],['Load loss (75 °C)',u(13,' W')],['Current HV',u(14,' A')],['Current LV',u(15,' A')],['Impedance voltage',u(18,' %')]]);
+sec('Cooling & mass',[['Insulation oil',v[16]],['Cooling type',v[17]],['Temp. rise oil/winding',u(19,' °C')],['Active part',u(20,' kg')],['Oil',u(21,' kg')],['Total',u(22,' kg')],['Design standard',v[23]],['Tank type',v[24]]]);
+sec('Tap positions (HV → LV volts)',taps());
+sec('Insulation resistance (MΩ, 20 °C)',pairs(37));
+sec('Manufacturer',[['Address',v[1]],['Phone',v[2]],['E-mail',v[3]],['Website',v[4]],['Certificates',v[5]]]);
+}
+}
+show();
+window.onhashchange=function(){location.reload()};
+</script></body></html>
