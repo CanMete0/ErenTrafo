@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>EREN TRANSFORMER A.Ş.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:640px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:20px 18px 16px;border-bottom:4px solid #c8102e}
+.brand{font-weight:800;font-size:19px;letter-spacing:.01em}header img{max-width:210px;max-height:54px}
+.lang{display:flex;flex:none}.lang button{border:0;background:none;color:#888;padding:6px 8px;font:700 13px Arial,sans-serif;cursor:pointer;border-bottom:2px solid transparent}.lang button.on{color:#111;border-color:#c8102e}
+.hero{margin:0 18px;padding:20px 0 0}.hero h1{margin:0 0 14px;font-size:23px;line-height:1.25}
+.ids{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid #111}.ids div{padding:8px 10px}.ids div+div{border-inline-start:1px solid #111}.ids span{display:block;font-size:11px;color:#555}.ids b{font-size:17px}
+section{padding:24px 18px 0}h2{margin:0;padding:7px 10px;background:#111;color:#fff;font-size:13px;letter-spacing:.03em;border-inline-start:6px solid #c8102e}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 10px;border:1px solid #cfcfcf;text-align:end}td:first-child,th:first-child{text-align:start}
+th{font-size:12px;background:#f3f3f3}.kv td{width:42%}.kv td:first-child{width:58%;color:#444}.kv td+td{font-weight:700}tr.on td{font-weight:700;background:#fbeaec}
+section p{margin:12px 2px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+nav a,nav button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px;border:0;border-radius:3px;background:#c8102e;color:#fff;font:700 14px Arial,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+footer{margin:26px 18px 0;padding:14px 0 26px;border-top:2px solid #111;font-size:12px;color:#555;text-align:center}
+@media print{.lang,nav{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}h2{break-after:avoid}}
+[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;line-height:1.7}[dir=rtl] h2{letter-spacing:0;font-size:15px}bdi{unicode-bidi:isolate}
+</style></head><body><main id="m"></main>
+<script>
+var d=[];try{d=decodeURIComponent(location.hash.slice(1)).split('~').map(function(x){return x.replace(/_/g,' ')})}catch(e){}
+var HV=[],LV=[];
+if(d.length===27){HV=d[19].split(',');d[20].split(',').forEach(function(e){var k=e.split(':');if(k[1])LV[k[0]-1]=k[1]});d=d.slice(0,19).concat(new Array(12),d.slice(21))}
+else if(d.length>=37){for(var j=0;j<6;j++){HV.push(d[19+j]);LV.push(d[25+j])}}
+var TT=String(d[18]||'').toLocaleUpperCase('tr').replace(/[\s.]/g,''),kind=/HERMET/.test(TT)?'h':/^GEN/.test(TT)?'c':/KURU/.test(TT)?'d':'';
+var TY={h:['Hermetik','Hermetically sealed','محكم الإغلاق'],c:['Genleşme depolu','Conservator type','بخزان تمدد (كونسيرفاتور)'],d:['Kuru tip','Dry type','النوع الجاف']};
+var TI={h:['Hermetik Tip','Hermetically Sealed','محوّل محكم الإغلاق'],c:['Genleşme Depolu','Conservator-Type','محوّل بخزان تمدد'],d:['Kuru Tip','Dry-Type','محوّل جاف']};
+function ty(m){var k=lang==='tr'?0:lang==='en'?1:2;return kind?m[kind][k]:''}
+var nl=(window.navigator||{}).language||'tr',lang=/^tr/i.test(nl)?'tr':/^ar/i.test(nl)?'ar':'en';
+var AR={'Temperature rise limit (winding)':'حد ارتفاع الحرارة (الملفات)','Serial Number':'الرقم التسلسلي','Production Date':'تاريخ الإنتاج','Vector Group':'مجموعة التوصيل','ELECTRICAL DATA':'البيانات الكهربائية','Rated power':'القدرة المقننة','Frequency':'التردد','Number of phases':'عدد الأطوار','HV rated current':'التيار المقنن للجهد العالي','LV rated current':'التيار المقنن للجهد المنخفض','Impedance voltage':'جهد المعاوقة (قصر الدائرة)','No-load loss':'مفاقيد اللاحمل','Load loss (75 °C)':'مفاقيد الحمل (عند 75 °C)','TAP VOLTAGES':'جهود مآخذ التنظيم','Tap':'المأخذ','HV (V)':'الجهد العالي (V)','LV (V)':'الجهد المنخفض (V)','HV – Tank':'الجهد العالي – الخزان','HV – LV':'الجهد العالي – الجهد المنخفض','LV – Tank':'الجهد المنخفض – الخزان','INSULATION RESISTANCE (MΩ, 20 °C)':'مقاومة العزل (MΩ عند 20 °C)','Measured between':'نقاط القياس','30 s':'30 ثانية','60 s':'60 ثانية','MECHANICAL DATA AND COOLING':'البيانات الميكانيكية والتبريد','Cooling type':'نوع التبريد','Insulating oil':'زيت العزل','Temperature rise limits (top oil / winding)':'حدود ارتفاع الحرارة (أعلى الزيت / الملفات)','Active part weight':'وزن الجزء الفعّال','Oil weight':'وزن الزيت','Total weight':'الوزن الإجمالي','Transformer type':'نوع المحوّل','Standard':'المواصفة القياسية','Please scan the QR code on the transformer to view its data.':'يرجى مسح رمز QR الموجود على المحوّل لعرض بياناته.','MANUFACTURER':'الشركة المصنّعة','Call':'اتصال','Website':'الموقع الإلكتروني','Save as PDF':'حفظ PDF','Made in Türkiye':'صُنع في تركيا'};
+function L(t,e){return lang==='tr'?t:lang==='ar'?(AR[e]||e):e}
+function ltr(s){return '<bdi dir="ltr">'+s+'</bdi>'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function has(x){return !!x&&x!=='-'}
+function val(i,u){return has(d[i])?ltr(esc(d[i])+(u||'')):''}
+function sec(t,b){return b?'<section><h2>'+t+'</h2>'+b+'</section>':''}
+function table(head,rows,cls){return rows?'<table class="'+(cls||'')+'">'+(head?'<tr><th>'+head.join('</th><th>')+'</th></tr>':'')+rows+'</table>':''}
+function kv(a){return table(null,a.filter(function(r){return r[1]}).map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join(''),'kv')}
+function draw(){
+var ok=d.length>=37||HV.length>0,i,h='<header><div id="br"><div class="brand">EREN TRANSFORMER A.Ş.</div></div><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button><button data-l="ar">عربي</button></div></header>';
+h+='<div class="hero">';
+if(ok){
+
+h+='<h1>'+(lang==='ar'?(ty(TI)||'محوّل')+' بقدرة '+val(1,' kVA'):val(1,' kVA')+' '+(ty(TI)?ty(TI)+' ':'')+L('Transformatör','Transformer'))+'</h1><div class="ids">'+[[L('Seri Numarası','Serial Number'),val(0)],[L('Üretim Tarihi','Production Date'),val(2)],[L('Bağlantı Grubu','Vector Group'),val(5)]].map(function(a){return '<div><span>'+a[0]+'</span><b>'+a[1]+'</b></div>'}).join('')+'</div></div>';
+h+=sec(L('ELEKTRİKSEL DEĞERLER','ELECTRICAL DATA'),kv([[L('Anma gücü','Rated power'),val(1,' kVA')],[L('Frekans','Frequency'),val(3,' Hz')],[L('Faz sayısı','Number of phases'),val(4)],[L('YG anma akımı','HV rated current'),val(8,' A')],[L('AG anma akımı','LV rated current'),val(9,' A')],[L('Kısa devre gerilimi','Impedance voltage'),val(12,' %')],[L('Boşta kayıp','No-load loss'),val(6,' W')],[L('Yükte kayıp (75 °C)','Load loss (75 °C)'),val(7,' W')]]));
+var t='';for(i=0;i<HV.length;i++){if(!has(HV[i]))continue;var lv=LV[i];t+='<tr'+(has(lv)?' class="on"':'')+'><td>'+(i+1)+'</td><td>'+ltr(esc(HV[i]))+'</td><td>'+(has(lv)?ltr(esc(lv)):'–')+'</td></tr>'}
+h+=sec(L('KADEME GERİLİMLERİ','TAP VOLTAGES'),table([L('Kademe','Tap'),L('YG (V)','HV (V)'),L('AG (V)','LV (V)')],t));
+t='';[L('YG – Kazan','HV – Tank'),L('YG – AG','HV – LV'),L('AG – Kazan','LV – Tank')].forEach(function(n,i){if(has(d[31+i])||has(d[34+i]))t+='<tr><td>'+n+'</td><td>'+val(31+i)+'</td><td>'+val(34+i)+'</td></tr>'});
+h+=sec(L('İZOLASYON DİRENCİ (MΩ, 20 °C)','INSULATION RESISTANCE (MΩ, 20 °C)'),table([L('Ölçüm noktası','Measured between'),L('30 sn','30 s'),L('60 sn','60 s')],t));
+h+=sec(L('MEKANİK ÖZELLİKLER VE SOĞUTMA','MECHANICAL DATA AND COOLING'),kv([[L('Soğutma tipi','Cooling type'),val(11)],[L('İzolasyon yağı','Insulating oil'),val(10)],[kind==='d'?L('Sıcaklık artış sınırı (sargı)','Temperature rise limit (winding)'):L('Sıcaklık artış sınırı (üst yağ / sargı)','Temperature rise limits (top oil / winding)'),val(13,' °C')],[L('Aktif kısım ağırlığı','Active part weight'),val(14,' kg')],[L('Yağ ağırlığı','Oil weight'),val(15,' kg')],[L('Toplam ağırlık','Total weight'),val(16,' kg')],[L('Trafo tipi','Transformer type'),ty(TY)||val(18)],[L('Standart','Standard'),val(17)]]));
+}else h+='<h1>'+L('Bilgileri görüntülemek için trafo üzerindeki QR kodu okutunuz.','Please scan the QR code on the transformer to view its data.')+'</h1></div>';
+h+=sec(L('ÜRETİCİ FİRMA','MANUFACTURER'),'<p><b>EREN TRANSFORMER A.Ş.</b><br><bdi dir="ltr">Ahi Evran OSB Mah. Kırımhanlığı Cad. No:16<br>06935 Sincan / Ankara, Türkiye</bdi><br><bdi dir="ltr">+90 312 267 01 06</bdi></p><nav><a href="tel:+903122670106">'+L('Ara','Call')+'</a><a href="https://www.erentrafo.com.tr">'+L('Web Sitesi','Website')+'</a><button id="pdf">'+L('PDF Kaydet','Save as PDF')+'</button></nav>');
+h+='<footer><bdi dir="ltr">EN ISO 9001 · EN ISO 14001 · EN ISO 45001 · EN ISO 10002</bdi><br>'+L('Türkiye’de üretilmiştir','Made in Türkiye')+'</footer>';
+var m=document.getElementById('m');m.innerHTML=h;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+m.querySelectorAll('[data-l]').forEach(function(b){if(b.dataset.l===lang)b.className='on';b.onclick=function(){lang=b.dataset.l;draw()}});
+var p=document.getElementById('pdf');p.onclick=function(){window.print()};
+var logo=new Image();logo.alt='EREN TRANSFORMER A.Ş.';logo.onload=function(){var x=document.getElementById('br');x.innerHTML='';x.appendChild(logo)};logo.src='logo.png';
+}
+draw();window.onhashchange=function(){location.reload()};
+</script></body></html>
